@@ -1,0 +1,51 @@
+{
+  "timezone": "Europe/Moscow",
+  "legal_entities": {
+    "LE1": { "name": "ООО Ромашка" },
+    "LE2": { "name": "ООО Лютик" }
+  },
+  "categories": {
+    "electronics": { "parent": null, "hidden": false },
+    "phones":      { "parent": "electronics", "hidden": false },
+    "accessories": { "parent": "electronics", "hidden": false },
+    "books":       { "parent": null, "hidden": false }
+  },
+  "promotions": [
+    {
+      "id": "promo-phones",
+      "category": "phones",
+      "percent": 10,
+      "date_from": "2026-01-01",
+      "date_to":   "2026-12-31"
+    }
+  ],
+  "products": {
+    "p1": {
+      "name": "Смартфон X",
+      "price": 30000,
+      "legal_entity": "LE1",
+      "categories": ["phones"]
+    },
+    "p2": {
+      "name": "Чехол",
+      "price": 1000,
+      "legal_entity": "LE2",
+      "categories": ["accessories"]
+    },
+    "p3": {
+      "name": "Книга",
+      "price": 500,
+      "legal_entity": "LE1",
+      "categories": ["books"]
+    }
+  },
+  "promo_codes": {
+    "SAVE10":  { "percent": 10, "date_from": "2026-01-01", "date_to": "2026-12-31", "min_total": 0 }
+  },
+  "delivery": {
+    "standard_cost": 500,
+    "free_from": 5000,
+    "express_cost": 1500
+  },
+  "user_discount_percent": 5
+}
