@@ -14,5 +14,23 @@ composer install
 
 Выполнить php yii migrate
 
+Чтобы посмотреть работу сервиса нужно сделать пост-запрос. Пример запроса:
 
+POST /api/cart/calculate
+Content-Type: application/json
+
+{
+  "user": { "registered": true },
+  "items": [
+    { "product_id": "p1", "qty": 1 },
+    { "product_id": "p2", "qty": 2 }
+  ],
+  "promo_code": "SAVE10",
+  "delivery": "standard"
+}
+
+###Ключевые решения
+Скидки не суммируются. Применяется максимальная
+Промокод применяется после скидок, к каждой строке, с округлением вниз (целые рубли).
+Доставка стандартная бесплатна при subtotal >= free_from; экспресс платная всегда.
 
