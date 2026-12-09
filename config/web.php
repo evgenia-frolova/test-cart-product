@@ -15,6 +15,12 @@ $config = [
         'request' => [
             // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
             'cookieValidationKey' => 'KRUsRIC6AOU_v12_IpSKDBCOZNsNgib3',
+            
+            'parsers' => [
+                'application/json' => 'yii\web\JsonParser',
+            ],
+            // опционально — чтобы 'application/json; charset=utf-8' тоже работал:
+            'enableCsrfValidation' => false, // если это API
         ],
         'cache' => [
             'class' => 'yii\caching\FileCache',
@@ -42,14 +48,15 @@ $config = [
             ],
         ],
         'db' => $db,
-        /*
+        
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                'POST api/cart/calculate' => 'cart/calculate',
             ],
         ],
-        */
+        
     ],
     'params' => $params,
 ];

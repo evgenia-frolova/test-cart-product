@@ -8,7 +8,7 @@
     "electronics": { "parent": null, "hidden": false },
     "phones":      { "parent": "electronics", "hidden": false },
     "accessories": { "parent": "electronics", "hidden": false },
-    "books":       { "parent": null, "hidden": false }
+    "books":       { "parent": null, "hidden": true }
   },
   "promotions": [
     {
@@ -42,6 +42,9 @@
   "promo_codes": {
     "SAVE10":  { "percent": 10, "date_from": "2026-01-01", "date_to": "2026-12-31", "min_total": 0 }
   },
+  "gifts": [
+    { "min_total": 10000, "product_id": "p3", "qty": 1 }
+  ],
   "delivery": {
     "standard_cost": 500,
     "free_from": 5000,
