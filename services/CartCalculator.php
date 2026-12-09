@@ -248,7 +248,6 @@ class CartCalculator
         foreach ($lines as $line) {
             $le = $line->legalEntity ?? 'UNKNOWN';
             $leTotals[$le] = ($leTotals[$le] ?? 0) + $line->total;
-            $subtotal += $line->total;
         }
         // доставка не делится на платежи — сумма платежей = товары.
         return $leTotals;
